@@ -15,13 +15,19 @@ scms:
 sources:
   lastVersion:
     kind: dockerimage
-    name: Get the latest version
+    name: "Get the latest Debian Trixie Linux version"
     spec:
-      architectures:
-        - arm64
-        - amd64
       image: debian
-      tagfilter: "^stable-.*-slim$"
+      tagfilter: trixie-*
+      architectures:
+        - linux/amd64
+        - linux/arm64
+      versionfilter:
+        kind: regex
+        pattern: >-
+          trixie-\d+$
+    transformers:
+      - trimprefix: trixie-
 
 targets:
   updateDockerfile:
@@ -30,8 +36,8 @@ targets:
     spec:
       file: Dockerfile
       instruction:
-        keyword: FROM
-        matcher: debian
+        keyword: "ARG"
+        matcher: "DEBIAN_TAG"
     scmid: default
 
 actions:
