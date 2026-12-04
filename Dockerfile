@@ -1,4 +1,5 @@
-FROM debian:stable-20261123-slim
+ARG DEBIAN_TAG=20261123
+FROM debian:trixie-"${DEBIAN_TAG}"-slim
 
 SHELL ["/bin/bash", "-e", "-u", "-o", "pipefail", "-c"]
 
