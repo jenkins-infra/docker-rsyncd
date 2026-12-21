@@ -1,4 +1,4 @@
-ARG DEBIAN_TAG=20261123
+ARG DEBIAN_TAG=20261218
 FROM debian:trixie-"${DEBIAN_TAG}"-slim
 
 SHELL ["/bin/bash", "-e", "-u", "-o", "pipefail", "-c"]
